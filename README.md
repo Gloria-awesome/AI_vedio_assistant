@@ -4,7 +4,7 @@
 
 帧间是一款面向桌面 Chrome 用户的 B 站观看助手。它根据当前分 P 的字幕识别植入广告，在进度条标出起止位置，让观众手动跳过或提前取消自动跳过。播放页还提供文案 AI 感评分，帮助观众判断文案呈现了多少批量生成特征；评论区则允许用户主动屏蔽AI感过重的发言。
 
-[打开静态 Demo](./demo/index.html) · [阅读产品需求文档](./PRD.md)
+[打开静态 Demo](https://htmlpreview.github.io/?https://github.com/Gloria-awesome/AI_vedio_assistant/blob/main/demo/index.html) · [阅读产品需求文档](./PRD.md)
 
 [![帧间播放页演示：进度条标出两段广告，右侧列出推广对象、时间范围和缓存状态](./demo/preview.jpg)](./demo/index.html)
 

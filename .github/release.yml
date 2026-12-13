@@ -1,0 +1,143 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version bump (patch/minor/major) or specific version (e.g., 1.4.0)'
+        required: true
+        default: 'patch'
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  release:
+    name: Create Release
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.new_version }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Determine version
+        id: version
+        run: |
+          INPUT_VERSION="${{ inputs.version }}"
+          CURRENT_VERSION=$(git describe --tags --abbrev=0)
+
+          if [[ "$INPUT_VERSION" == "patch" || "$INPUT_VERSION" == "minor" || "$INPUT_VERSION" == "major" ]]; then
+            CURRENT_VERSION=${CURRENT_VERSION#v}
+            IFS='.' read -r major minor patch <<< "$CURRENT_VERSION"
+            case "$INPUT_VERSION" in
+              patch) new_version="${major}.${minor}.$((patch + 1))" ;;
+              minor) new_version="${major}.$((minor + 1)).0" ;;
+              major) new_version="$((major + 1)).0.0" ;;
+            esac
+          else
+            new_version="$INPUT_VERSION"
+          fi
+
+          echo "Current version: $CURRENT_VERSION"
+          echo "New version: $new_version"
+          echo "new_version=$new_version" >> $GITHUB_OUTPUT
+
+      - name: Synchronize versioned files
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.new_version }}
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+
+          const version = process.env.RELEASE_VERSION;
+          const manifestPaths = [
+            'manifests/manifest-chrome.json',
+            'manifests/manifest-firefox.json',
+          ];
+
+          const packageJson = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+          packageJson.version = version;
+          fs.writeFileSync('package.json', JSON.stringify(packageJson, null, 2) + '\n');
+
+          for (const manifestPath of manifestPaths) {
+            const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+            manifest.version = version;
+            fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
+          }
+
+          const cloudCachePath = 'src/services/cloud-cache.ts';
+          const cloudCache = fs.readFileSync(cloudCachePath, 'utf8');
+          const versionPattern = /const CLIENT_VERSION = '[^']+';/;
+          if (!versionPattern.test(cloudCache)) {
+            throw new Error(`Unable to find CLIENT_VERSION in ${cloudCachePath}`);
+          }
+          fs.writeFileSync(
+            cloudCachePath,
+            cloudCache.replace(versionPattern, `const CLIENT_VERSION = '${version}';`)
+          );
+          NODE
+
+      - name: Generate changelog
+        run: |
+          LAST_TAG=$(git describe --tags --abbrev=0 2>/dev/null || echo '')
+          echo "Last tag: $LAST_TAG"
+
+          if [ -n "$LAST_TAG" ]; then
+            NOTES=$(git log $LAST_TAG..HEAD --oneline --format='- %s (%h)' | head -20)
+          else
+            NOTES=$(git log --oneline --format='- %s (%h)' | head -20)
+          fi
+
+          cat > /tmp/release_notes.md << 'EOF'
+          ## 安装步骤
+
+          1. 下载对应版本的 VideoAIGuard.zip
+          2. 解压压缩包
+          3. 在浏览器扩展页面打开`开发者模式`
+          4. 点击"加载解压缩的扩展"，选择你解压后的文件夹
+
+          ## What's Changed
+
+          EOF
+          echo "$NOTES" >> /tmp/release_notes.md
+          echo "" >> /tmp/release_notes.md
+          echo "**Full Changelog**: https://github.com/${{ github.repository }}/compare/$LAST_TAG...v${{ steps.version.outputs.new_version }}" >> /tmp/release_notes.md
+
+      - name: Build extensions
+        run: |
+          npm run build
+
+      - name: Commit version change
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add package.json manifests/manifest-chrome.json manifests/manifest-firefox.json src/services/cloud-cache.ts
+          git commit -m "chore: bump version to ${{ steps.version.outputs.new_version }}"
+          git push
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.version.outputs.new_version }}
+          name: Release v${{ steps.version.outputs.new_version }}
+          body_path: /tmp/release_notes.md
+          draft: true
+          prerelease: false
+          files: |
+            builds/VideoAIGuard-chrome-v*.zip
+            builds/VideoAIGuard-firefox-v*.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

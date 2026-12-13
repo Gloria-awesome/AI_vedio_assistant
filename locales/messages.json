@@ -1,0 +1,270 @@
+{
+  "extensionName": {
+    "message": "VideoAIGuard",
+    "description": "扩展名称"
+  },
+  "extensionDescription": {
+    "message": "用 AI 守护你的 B 站浏览体验：智能分析视频文案与评论内容，帮你快速筛出好内容、保持评论区清爽。",
+    "description": "扩展描述"
+  },
+  "settingsTitle": {
+    "message": "B站视频检测设置",
+    "description": "设置页面标题"
+  },
+  "enableAdDetection": {
+    "message": "开启广告检测",
+    "description": "开启广告检测复选框标签"
+  },
+  "enableAiScriptDetection": {
+    "message": "AI 文案检测",
+    "description": "开启 AI 文案检测复选框标签"
+  },
+  "enableAiCommentBlocking": {
+    "message": "AI 评论屏蔽",
+    "description": "开启 AI 评论屏蔽复选框标签"
+  },
+  "autoSkipAd": {
+    "message": "自动跳过广告",
+    "description": "自动跳过广告复选框标签"
+  },
+  "restrictedMode": {
+    "message": "限制模式",
+    "description": "限制模式复选框标签"
+  },
+  "restrictedModeTooltip": {
+    "message": "开启后，仅在视频简介/评论中检测到商品链接时才进行广告检测",
+    "description": "限制模式提示说明"
+  },
+  "sdkLabel": {
+    "message": "SDK:",
+    "description": "SDK 选择标签"
+  },
+  "sdkOpenai": {
+    "message": "OpenAI 兼容",
+    "description": "OpenAI 兼容接口名称"
+  },
+  "sdkAnthropic": {
+    "message": "Anthropic 兼容",
+    "description": "Anthropic 兼容接口名称"
+  },
+  "sdkSystemOne": {
+    "message": "System One",
+    "description": "System One 接口名称"
+  },
+  "sdkCustomFetch": {
+    "message": "自定义 Fetch",
+    "description": "自定义 Fetch 接口名称"
+  },
+  "baseUrlLabel": {
+    "message": "Base URL:",
+    "description": "基础地址输入框标签"
+  },
+  "baseUrlPlaceholder": {
+    "message": "请选择下拉地址或手动输入",
+    "description": "基础地址输入框占位符"
+  },
+  "apiKey": {
+    "message": "API 密钥:",
+    "description": "API密钥输入框标签"
+  },
+  "apiKeyPlaceholder": {
+    "message": "请输入API密钥",
+    "description": "API密钥输入框占位符"
+  },
+  "apiKeyOptionalPlaceholder": {
+    "message": "可留空，本地服务如需鉴权可填写",
+    "description": "自定义 Fetch 模式 API 密钥输入框占位符"
+  },
+  "model": {
+    "message": "模型名称:",
+    "description": "模型名称输入框标签"
+  },
+  "modelPlaceholder": {
+    "message": "请输入模型名称",
+    "description": "模型名称输入框占位符"
+  },
+  "actionRegister": {
+    "message": "注册",
+    "description": "服务商注册链接文本"
+  },
+  "actionConsole": {
+    "message": "控制台",
+    "description": "服务商控制台链接文本"
+  },
+  "actionDownload": {
+    "message": "下载",
+    "description": "本地工具下载链接文本"
+  },
+  "actionDocs": {
+    "message": "文档",
+    "description": "文档链接文本"
+  },
+  "actionGetKey": {
+    "message": "获取密钥",
+    "description": "获取密钥链接文本"
+  },
+  "enableAudioTranscription": {
+    "message": "启用语音识别",
+    "description": "启用语音识别复选框标签"
+  },
+  "enableGroqProxy": {
+    "message": "官方接口失败时使用代理（无网络要求）",
+    "description": "启用 Groq 代理复选框标签"
+  },
+  "groqApiKey": {
+    "message": "Groq 密钥：",
+    "description": "Groq API密钥输入框标签"
+  },
+  "groqApiKeyPlaceholder": {
+    "message": "刚需非大陆、非港澳台网络",
+    "description": "Groq API密钥输入框占位符"
+  },
+  "enableWhitelist": {
+    "message": "启用UP主白名单",
+    "description": "启用白名单复选框标签"
+  },
+  "upUidPlaceholder": {
+    "message": "输入UP主UID",
+    "description": "UP主UID输入框占位符"
+  },
+  "addToWhitelist": {
+    "message": "添加",
+    "description": "添加到白名单按钮文本"
+  },
+  "removeFromWhitelist": {
+    "message": "移除",
+    "description": "从白名单移除按钮文本"
+  },
+  "register": {
+    "message": "注册",
+    "description": "注册链接文本"
+  },
+  "currentNotOnBilibili": {
+    "message": "当前不在哔哩哔哩视频页面",
+    "description": "不在B站页面时的提示信息"
+  },
+  "extensionNotLoaded": {
+    "message": "插件未完全加载，请等待或刷新",
+    "description": "插件未加载时的提示信息"
+  },
+  "noAdDetected": {
+    "message": "未检测到广告信息",
+    "description": "未检测到广告时的提示信息"
+  },
+  "pleaseEnterUid": {
+    "message": "请输入UP主UID",
+    "description": "UID为空时的错误信息"
+  },
+  "addedToWhitelist": {
+    "message": "已添加到白名单",
+    "description": "添加到白名单成功信息"
+  },
+  "alreadyInWhitelist": {
+    "message": "该UP主已在白名单中",
+    "description": "UP主已在白名单中的错误信息"
+  },
+  "removedFromWhitelist": {
+    "message": "已从白名单移除",
+    "description": "从白名单移除成功信息"
+  },
+  "debugLogsEnabled": {
+    "message": "调试日志已开启",
+    "description": "开启调试日志提示"
+  },
+  "debugLogsDisabled": {
+    "message": "调试日志已关闭",
+    "description": "关闭调试日志提示"
+  },
+  "groqKeyDecryptFailed": {
+    "message": "本地 Groq 密钥无法解密，请重新填写",
+    "description": "Groq 密钥解密失败提示"
+  },
+  "cloudBackendLabel": {
+    "message": "共享后端",
+    "description": "共享后端区域标签"
+  },
+  "cloudBackendTooltip": {
+    "message": "读取优先访问主用节点，未命中或失败时依次回退备用节点；上传默认同步至全部已配置节点。",
+    "description": "多源共享后端提示说明"
+  },
+  "cloudBackendPlaceholder": {
+    "message": "输入后端地址，如 https://vag-api.example.com",
+    "description": "共享后端地址占位符"
+  },
+  "cloudBackendOfficial": {
+    "message": "官方主用节点",
+    "description": "官方主用共享后端节点名称"
+  },
+  "cloudBackendOfficialBackup": {
+    "message": "官方备用节点",
+    "description": "官方备用共享后端节点名称"
+  },
+  "cloudBackendLocal": {
+    "message": "本机调试节点",
+    "description": "本机调试共享后端节点名称"
+  },
+  "cloudBackendAddPrimary": {
+    "message": "添加为主用",
+    "description": "将输入节点添加为主用后端按钮"
+  },
+  "cloudBackendAddBackup": {
+    "message": "添加为备用",
+    "description": "将输入节点添加为备用后端按钮"
+  },
+  "cloudBackendPrimaryBadge": {
+    "message": "主用",
+    "description": "主用共享后端徽章"
+  },
+  "cloudBackendBackupBadge": {
+    "message": "备用",
+    "description": "备用共享后端徽章"
+  },
+  "cloudBackendSetPrimary": {
+    "message": "设为主用",
+    "description": "将备用后端提升为主用按钮"
+  },
+  "cloudBackendTest": {
+    "message": "测试",
+    "description": "测试单个共享后端连通性按钮"
+  },
+  "cloudBackendRemove": {
+    "message": "移除",
+    "description": "移除单个共享后端按钮"
+  },
+  "cloudBackendReset": {
+    "message": "恢复默认",
+    "description": "恢复默认共享后端按钮"
+  },
+  "cloudBackendAdded": {
+    "message": "已添加共享后端",
+    "description": "共享后端添加成功提示"
+  },
+  "cloudBackendPromoted": {
+    "message": "已设为主用节点",
+    "description": "切换主用后端成功提示"
+  },
+  "cloudBackendRemoved": {
+    "message": "已移除共享后端",
+    "description": "移除共享后端成功提示"
+  },
+  "cloudBackendDuplicate": {
+    "message": "该共享后端已在列表中",
+    "description": "重复添加共享后端提示"
+  },
+  "cloudBackendInvalid": {
+    "message": "后端地址无效：远程需使用 https://，本机可使用 http://127.0.0.1:端口",
+    "description": "共享后端地址格式无效提示"
+  },
+  "cloudBackendConnected": {
+    "message": "连接正常：",
+    "description": "共享后端健康检查成功前缀"
+  },
+  "cloudBackendFailed": {
+    "message": "连接失败：",
+    "description": "共享后端健康检查失败前缀"
+  },
+  "cloudBackendResetDone": {
+    "message": "已恢复官方默认共享后端",
+    "description": "恢复官方默认共享后端提示"
+  }
+}

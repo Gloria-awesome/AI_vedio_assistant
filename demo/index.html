@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>帧间 · B站观看助手</title>
+  <link rel="stylesheet" href="style.css"><script defer src="demo.js"></script>
+</head>
+<body>
+<header class="mast"><div class="bar">
+  <a class="brand" href="#watch" aria-label="帧间首页"><span class="logo"><i class="ico">&#xE768;</i></span><strong>帧间</strong><span class="brand-sub">B站观看助手</span></a>
+  <nav aria-label="主要界面"><a href="#watch">视频播放</a><a href="#discover">视频发现</a><a href="#settings">扩展设置</a></nav>
+  <span class="local"><i></i> 本地演示</span>
+</div></header>
+<main>
+<section id="watch" class="page">
+  <div class="crumb">视频播放 <span>/</span> 自然科学</div>
+  <div class="title-row"><h1>深海漂流：水母的另一种时间</h1><span class="part">P1 / 2</span></div>
+  <div class="meta"><b>海洋观察室</b><span>28.6 万次播放</span><span>2026-11-28</span><span class="score">AI 感 <strong>15</strong>/100</span></div>
+  <div class="watch-grid"><div>
+    <article class="player" aria-label="示例播放器">
+      <div class="film"><div class="film-top">OCEAN FIELD NOTES <span>自然观察系列</span></div><div class="film-name"><small>PELAGIC DRIFT</small><strong>深海漂流</strong><em>水母的另一种时间</em></div></div>
+      <div class="player-ui">
+        <div class="player-actions"><button class="notice" id="notice">即将跳过广告 <small>点击取消</small></button><div class="actions-end"><button id="skip">跳过广告</button><button id="feedback" aria-expanded="false">反馈</button></div></div>
+        <div id="feedback-menu" class="popup" hidden><button data-state="falseAd">误报</button><button data-state="edit">调整广告区间</button></div>
+        <div class="timeline" aria-label="播放进度与广告区间"><span class="played"></span><b class="ad first"></b><b class="ad second"></b></div>
+        <div class="controls"><span class="ico">&#xE769;</span><span id="clock">04:09</span><span class="muted">/ 12:40</span><span class="controls-end">1080P　 倍速　 <i class="ico">&#xE740;</i></span></div>
+      </div>
+    </article>
+    <div class="state-strip"><span>播放器状态</span><div id="states"><button data-state="auto">即将跳过</button><button data-state="edit">编辑区间</button><button data-state="falseAd">标记误报</button></div></div>
+    <section class="comments box"><div class="heading"><h2>评论区</h2><span class="quiet">按热度</span></div>
+      <article class="comment" id="reported"><span class="avatar lilac">鱼</span><div><b>晚潮里的鱼</b><small> LV 3</small><p>看完才发现，最让我记住的是水母随着海流慢慢转身的那一幕。</p><span class="quiet">12 分钟前　 回复</span></div><details><summary aria-label="打开评论菜单">···</summary><div class="comment-menu"><button id="report">疑似 AI 评论</button></div></details></article>
+      <article class="comment"><span class="avatar teal">汐</span><div><b>潮汐记录员</b><small> LV 5</small><p>06:18 那个镜头里，能看到伞缘先收缩，再慢慢张开。</p><span class="quiet">26 分钟前　 回复</span></div></article>
+    </section>
+  </div>
+  <aside class="results box">
+    <div class="heading"><h2>检测结果</h2><span class="status">已完成</span></div>
+    <div class="numbers"><div><small>广告区间</small><strong id="count">2 <em>段</em></strong></div><div><small>广告总时长</small><strong id="duration">1:22</strong></div></div>
+    <h3>广告明细</h3>
+    <div id="segments"><button class="segment" disabled><span><b>潮汐随身音箱</b><small>04:12 – 05:08</small></span><span>56 秒</span></button><button class="segment" disabled><span><b>潜行防水相机</b><small>09:40 – 10:06</small></span><span>26 秒</span></button></div>
+    <div class="facts"><p><span>检测来源</span><b>视频字幕</b></p><p><span>本地缓存</span><b>有效期 7 天</b></p></div>
+    <a class="settings-link" href="#settings">扩展设置 <span>→</span></a>
+  </aside></div>
+</section>
+<section id="discover" class="page" hidden>
+  <div class="crumb">视频发现 <span>/</span> 视频卡片</div><h1>视频发现</h1>
+  <div class="filter" id="filters"><button data-filter="all" class="selected">首页推荐</button><button data-filter="search">搜索结果</button></div>
+  <p class="quiet" id="list-caption">封面标记来自本机已有的广告检测结果。</p>
+  <div class="cards" id="cards"></div>
+</section>
+<section id="settings" class="page" hidden>
+  <div class="crumb">帧间 <span>/</span> 扩展设置</div><h1>扩展设置</h1>
+  <div class="settings-grid"><div class="settings-col">
+    <section class="box form-card"><h2>检测与播放</h2>
+      <label class="setting">开启广告检测<input type="checkbox" id="detect" checked></label>
+      <label class="setting">AI 文案检测<input type="checkbox" checked></label><label class="setting">AI 评论屏蔽<input type="checkbox" checked></label>
+      <label class="setting" id="auto-label">自动跳过广告<input type="checkbox" id="auto-check" checked></label>
+    </section>
+    <section class="box form-card"><h2>UP 主白名单</h2><label class="setting">启用 UP 主白名单<input type="checkbox" checked></label><div class="uid"><input aria-label="UP 主 UID" placeholder="输入 UP 主 UID" readonly><span class="sample-btn">添加</span></div></section>
+  </div><div class="settings-col">
+    <section class="box form-card"><h2>模型配置</h2>
+      <label class="field">SDK<select><option>OpenAI 兼容</option><option>Anthropic 兼容</option></select></label>
+      <label class="field">Base URL<input readonly value="https://api.example.com/v1"></label>
+      <label class="field">API 密钥<input readonly value="••••••••••••••••"></label>
+      <label class="field">模型名称<input readonly value="demo-model"></label>
+    </section>
+    <section class="box form-card"><h2>语音识别</h2><label class="setting">启用语音识别<input type="checkbox"></label><label class="field">Groq 密钥<input readonly placeholder="未配置"></label></section>
+  </div></div>
+</section>
+</main></body></html>
